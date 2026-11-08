@@ -40,11 +40,11 @@
   header p { color: var(--text-secondary); margin: 0; }
   .headline { font-size: 1.35rem; line-height: 1.4; margin: 28px 0; max-width: 760px; }
   .headline strong { color: var(--highlight); }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px; margin-bottom: 14px; }
   .tile, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
   .tile .value { font-size: 2.2rem; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .tile .label { color: var(--text-secondary); font-size: 0.9rem; margin-top: 2px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 14px; }
   @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
   .card h2 { font-size: 1rem; margin: 0 0 2px; }
   .card .sub { color: var(--text-muted); font-size: 0.82rem; margin: 0 0 16px; }
