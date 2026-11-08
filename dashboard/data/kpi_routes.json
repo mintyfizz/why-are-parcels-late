@@ -1,0 +1,62 @@
+[
+  {
+    "route":"CDG \u2192 EMA",
+    "parcels":1753,
+    "pct_late":32.2,
+    "median_transit_hours":18.9
+  },
+  {
+    "route":"AMS \u2192 EMA",
+    "parcels":1720,
+    "pct_late":31.4,
+    "median_transit_hours":18.8
+  },
+  {
+    "route":"EMA \u2192 CDG",
+    "parcels":1762,
+    "pct_late":31.1,
+    "median_transit_hours":18.9
+  },
+  {
+    "route":"BRU \u2192 EMA",
+    "parcels":1762,
+    "pct_late":31.0,
+    "median_transit_hours":18.8
+  },
+  {
+    "route":"EMA \u2192 BRU",
+    "parcels":1769,
+    "pct_late":30.9,
+    "median_transit_hours":18.6
+  },
+  {
+    "route":"EMA \u2192 AMS",
+    "parcels":1695,
+    "pct_late":29.3,
+    "median_transit_hours":18.7
+  },
+  {
+    "route":"AMS \u2192 BRU",
+    "parcels":1700,
+    "pct_late":20.6,
+    "median_transit_hours":18.3
+  },
+  {
+    "route":"EMA \u2192 LEJ",
+    "parcels":1767,
+    "pct_late":20.1,
+    "median_transit_hours":18.1
+  },
+  {
+    "route":"AMS \u2192 CDG",
+    "parcels":1836,
+    "pct_late":19.9,
+    "median_transit_hours":18.2
+  },
+  {
+    "route":"LEJ \u2192 EMA",
+    "parcels":1782,
+    "pct_late":19.0,
+    "median_transit_hours":18.0
+  }
+]

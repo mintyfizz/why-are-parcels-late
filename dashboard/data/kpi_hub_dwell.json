@@ -1,0 +1,32 @@
+[
+  {
+    "hub":"EMA",
+    "visits":19998,
+    "avg_dwell_hours":3.3,
+    "p95_dwell_hours":22.5
+  },
+  {
+    "hub":"LEJ",
+    "visits":50000,
+    "avg_dwell_hours":2.6,
+    "p95_dwell_hours":9.5
+  },
+  {
+    "hub":"CDG",
+    "visits":20204,
+    "avg_dwell_hours":2.0,
+    "p95_dwell_hours":8.3
+  },
+  {
+    "hub":"AMS",
+    "visits":19888,
+    "avg_dwell_hours":2.0,
+    "p95_dwell_hours":8.1
+  },
+  {
+    "hub":"BRU",
+    "visits":19961,
+    "avg_dwell_hours":2.0,
+    "p95_dwell_hours":8.1
+  }
+]

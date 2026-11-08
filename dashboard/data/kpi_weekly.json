@@ -1,0 +1,27 @@
+[
+  {
+    "week_start":"2026-09-28",
+    "parcels":4582,
+    "pct_on_time":83.0
+  },
+  {
+    "week_start":"2026-10-05",
+    "parcels":11351,
+    "pct_on_time":88.9
+  },
+  {
+    "week_start":"2026-10-12",
+    "parcels":11477,
+    "pct_on_time":88.9
+  },
+  {
+    "week_start":"2026-10-19",
+    "parcels":11287,
+    "pct_on_time":89.2
+  },
+  {
+    "week_start":"2026-10-26",
+    "parcels":11303,
+    "pct_on_time":81.8
+  }
+]

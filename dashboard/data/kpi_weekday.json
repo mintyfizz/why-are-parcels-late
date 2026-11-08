@@ -1,0 +1,27 @@
+[
+  {
+    "weekday":"Monday",
+    "parcels":9187,
+    "pct_late":24.7
+  },
+  {
+    "weekday":"Tuesday",
+    "parcels":9192,
+    "pct_late":12.1
+  },
+  {
+    "weekday":"Wednesday",
+    "parcels":8870,
+    "pct_late":12.2
+  },
+  {
+    "weekday":"Thursday",
+    "parcels":11428,
+    "pct_late":7.7
+  },
+  {
+    "weekday":"Friday",
+    "parcels":11323,
+    "pct_late":11.0
+  }
+]
