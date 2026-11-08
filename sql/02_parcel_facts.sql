@@ -1,0 +1,2 @@
+-- Step 2: one row per parcel
+-- TODO: transit time, hub dwell time, on_time flag, delay cause

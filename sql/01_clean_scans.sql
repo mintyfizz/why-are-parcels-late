@@ -1,0 +1,2 @@
+-- Step 1: clean scan events
+-- TODO: remove duplicate scans, order events per parcel, flag impossible sequences
