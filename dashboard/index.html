@@ -1,12 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Why are parcels late?</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why are parcels late?</title>
+<meta name="description" content="Where delays happen in an express delivery network, and what causes them.">
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-0: #f4f3f0;
+    --surface-1: #fcfcfb;
+    --border: #e4e2dc;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #7a7974;
+    --bar: #2a78d6;
+    --bar-muted: #c9c7c0;
+    --highlight: #eb6834;
+  }
+  @media (prefers-color-scheme: dark) {
+    .viz-root {
+      color-scheme: dark;
+      --surface-0: #121211;
+      --surface-1: #1a1a19;
+      --border: #2e2e2c;
+      --text-primary: #f0efec;
+      --text-secondary: #c3c2b7;
+      --text-muted: #8f8e88;
+      --bar: #3987e5;
+      --bar-muted: #4a4a47;
+      --highlight: #d95926;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  .viz-root { background: var(--surface-0); color: var(--text-primary); min-height: 100vh; padding: 40px 20px 60px; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  header h1 { font-size: 2rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  header p { color: var(--text-secondary); margin: 0; }
+  .headline { font-size: 1.35rem; line-height: 1.4; margin: 28px 0; max-width: 760px; }
+  .headline strong { color: var(--highlight); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .tile, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .tile .value { font-size: 2.2rem; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .tile .label { color: var(--text-secondary); font-size: 0.9rem; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 14px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  .card h2 { font-size: 1rem; margin: 0 0 2px; }
+  .card .sub { color: var(--text-muted); font-size: 0.82rem; margin: 0 0 16px; }
+  .row { display: grid; grid-template-columns: 120px 1fr 56px; align-items: center; gap: 10px; margin: 2px 0; padding: 4px 0; border-radius: 6px; cursor: default; }
+  .row:hover { background: var(--surface-0); }
+  .row .name { font-size: 0.85rem; color: var(--text-secondary); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .track { position: relative; height: 18px; }
+  .row .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--bar); min-width: 2px; }
+  .row .fill.hl { background: var(--highlight); }
+  .row .fill.muted { background: var(--bar-muted); }
+  .row .num { font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+  .note { color: var(--text-muted); font-size: 0.78rem; margin-top: 10px; }
+  #tip { position: fixed; pointer-events: none; background: var(--text-primary); color: var(--surface-1); font-size: 0.8rem; padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .1s; white-space: nowrap; z-index: 10; }
+  footer { margin-top: 28px; color: var(--text-muted); font-size: 0.85rem; line-height: 1.6; }
+  footer a { color: var(--text-secondary); }
+</style>
 </head>
 <body>
-  <h1>Why are parcels late?</h1>
-  <p>Charts coming soon: on-time %, slowest routes, hub dwell time, top delay causes.</p>
+<div class="viz-root">
+  <div class="wrap">
+    <header>
+      <h1>Why are parcels late?</h1>
+      <p>One month of a simulated express delivery network: 50,000 parcels traced through every scan.</p>
+    </header>
+
+    <p class="headline" id="headline">Loading…</p>
+
+    <section class="tiles" id="tiles"></section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Why late parcels were late</h2>
+        <p class="sub">Share of all late parcels, by main cause</p>
+        <div id="chart-causes"></div>
+      </div>
+      <div class="card">
+        <h2>Late deliveries by pickup day</h2>
+        <p class="sub">% of parcels delivered after the promised time</p>
+        <div id="chart-weekday"></div>
+      </div>
+      <div class="card">
+        <h2>Worst express routes</h2>
+        <p class="sub">% late, top 10 routes · routes through the UK hub (EMA) highlighted</p>
+        <div id="chart-routes"></div>
+      </div>
+      <div class="card">
+        <h2>Where parcels wait longest</h2>
+        <p class="sub">Hours spent inside each hub, slowest 5% of visits</p>
+        <div id="chart-hubs"></div>
+      </div>
+      <div class="card">
+        <h2>On-time delivery per week</h2>
+        <p class="sub">% of parcels delivered on time, by pickup week</p>
+        <div id="chart-weekly"></div>
+        <p class="note">Week of 28 Sep contains only 1–2 Oct. Dips in the first and last week match storm days.</p>
+      </div>
+    </section>
+
+    <footer>
+      The data is synthetic: generated to resemble an express network, not taken from any company.
+      Pipeline: Python generator → SQL cleaning (duplicate scans, wrong clocks) → parcel-level facts → KPIs.
+      <br><a href="https://github.com/mintyfizz/why-are-parcels-late">Code on GitHub</a> · by Nathan Thomas Gatse
+    </footer>
+  </div>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const tip = document.getElementById("tip");
+
+function barChart(el, rows, { label, value, max, fmt, highlight, tooltip }) {
+  const top = max ?? Math.max(...rows.map(r => r[value]));
+  el.innerHTML = "";
+  rows.forEach(r => {
+    const row = document.createElement("div");
+    row.className = "row";
+    const kind = highlight ? (highlight(r) ? "hl" : "muted") : "";
+    row.innerHTML = `
+      <span class="name" title="${r[label]}">${r[label]}</span>
+      <span class="track"><span class="fill ${kind}" style="width:${(r[value] / top) * 100}%;display:block"></span></span>
+      <span class="num">${fmt(r[value])}</span>`;
+    row.addEventListener("mousemove", e => {
+      tip.textContent = tooltip(r);
+      tip.style.left = e.clientX + 14 + "px";
+      tip.style.top = e.clientY + 14 + "px";
+      tip.style.opacity = 1;
+    });
+    row.addEventListener("mouseleave", () => (tip.style.opacity = 0));
+    el.appendChild(row);
+  });
+}
+
+const pct = v => v.toFixed(1) + "%";
+const n = v => v.toLocaleString("en-GB");
+const nice = s => s.replace(/_/g, " ").toLowerCase().replace(/^\w/, c => c.toUpperCase());
+
+async function load(name) {
+  const res = await fetch(`data/${name}.json`);
+  return res.json();
+}
+
+(async () => {
+  const [causes, weekday, routes, hubs, weekly] = await Promise.all(
+    ["kpi_delay_causes", "kpi_weekday", "kpi_routes", "kpi_hub_dwell", "kpi_weekly"].map(load)
+  );
+
+  // Headline numbers, computed from the data
+  const parcels = weekly.reduce((s, w) => s + w.parcels, 0);
+  const onTime = weekly.reduce((s, w) => s + w.parcels * w.pct_on_time, 0) / parcels;
+  const top = causes[0];
+  const mon = weekday.find(d => d.weekday === "Monday");
+  const rest = weekday.filter(d => d.weekday !== "Monday");
+  const restLate = rest.reduce((s, d) => s + d.parcels * d.pct_late, 0) / rest.reduce((s, d) => s + d.parcels, 0);
+
+  document.getElementById("headline").innerHTML =
+    `<strong>1 in ${Math.round(100 / top.pct_of_late)}</strong> late parcels was stuck in UK customs, ` +
+    `and parcels picked up on a <strong>Monday</strong> are ${(mon.pct_late / restLate).toFixed(1)}× as likely to arrive late.`;
+
+  document.getElementById("tiles").innerHTML = [
+    [pct(onTime), "delivered on time overall"],
+    [pct(top.pct_of_late), "of late parcels held at customs"],
+    [pct(mon.pct_late), `late on Mondays, vs ${pct(restLate)} other days`],
+  ].map(([v, l]) => `<div class="tile"><div class="value">${v}</div><div class="label">${l}</div></div>`).join("");
+
+  barChart(document.getElementById("chart-causes"), causes, {
+    label: "delay_cause", value: "pct_of_late", fmt: pct,
+    highlight: r => r === top,
+    tooltip: r => `${nice(r.delay_cause)}: ${n(r.late_parcels)} late parcels (${pct(r.pct_of_late)})`,
+  });
+  document.querySelectorAll("#chart-causes .name").forEach(s => (s.textContent = nice(s.textContent)));
+
+  barChart(document.getElementById("chart-weekday"), weekday, {
+    label: "weekday", value: "pct_late", fmt: pct,
+    highlight: r => r.weekday === "Monday",
+    tooltip: r => `${r.weekday}: ${pct(r.pct_late)} late of ${n(r.parcels)} parcels`,
+  });
+
+  barChart(document.getElementById("chart-routes"), routes, {
+    label: "route", value: "pct_late", fmt: pct,
+    highlight: r => r.route.includes("EMA"),
+    tooltip: r => `${r.route}: ${pct(r.pct_late)} late · median ${r.median_transit_hours} h door to door`,
+  });
+
+  barChart(document.getElementById("chart-hubs"), hubs, {
+    label: "hub", value: "p95_dwell_hours", fmt: v => v.toFixed(1) + " h",
+    highlight: r => r.hub === "EMA",
+    tooltip: r => `${r.hub}: average ${r.avg_dwell_hours} h, slowest 5% ≥ ${r.p95_dwell_hours} h (${n(r.visits)} visits)`,
+  });
+
+  barChart(document.getElementById("chart-weekly"), weekly, {
+    label: "week_start", value: "pct_on_time", max: 100, fmt: pct,
+    tooltip: r => `Week of ${r.week_start}: ${pct(r.pct_on_time)} on time (${n(r.parcels)} parcels)`,
+  });
+  document.querySelectorAll("#chart-weekly .name").forEach(s => {
+    const d = new Date(s.textContent);
+    s.textContent = "Week of " + d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  });
+})();
+</script>
 </body>
 </html>
