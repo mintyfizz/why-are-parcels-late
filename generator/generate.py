@@ -165,8 +165,8 @@ def add_data_problems(rng: np.random.Generator, events: pd.DataFrame) -> pd.Data
 
 
 def main() -> None:
-    rng = np.random.default_rng(SEED)
-    DATA_DIR.mkdir(exist_ok=True)
+    rng = np.random.default_rng(SEED) # initialize the random number generator with the seed
+    DATA_DIR.mkdir(exist_ok=True) # create the data directory if it doesn't exist
 
     parcels = make_parcels(rng, N_PARCELS)
     events = make_events(rng, parcels)
