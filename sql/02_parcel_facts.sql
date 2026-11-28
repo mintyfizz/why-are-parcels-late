@@ -50,7 +50,8 @@ facts AS (
            date_diff('minute', j.central_in_ts, j.central_out_ts) / 60.0      AS central_dwell_hours,
            date_diff('minute', j.customs_hold_ts, j.customs_release_ts) / 60.0 AS customs_hours,
            j.delivered_ts > p.promised_ts                                     AS is_late,
-           GREATEST(date_diff('minute', p.promised_ts, j.delivered_ts), 0) / 60.0 AS hours_late
+           -- seconds, not minutes: a parcel a few seconds late is late, so hours_late must be > 0
+           GREATEST(date_diff('second', p.promised_ts, j.delivered_ts), 0) / 3600.0 AS hours_late
     FROM parcels p
     JOIN journey j USING (parcel_id)
 )

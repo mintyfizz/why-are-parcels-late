@@ -53,6 +53,7 @@ sql/02_parcel_facts.sql    parcel-level facts and hub visits
 sql/03_kpis.sql            KPI tables for the dashboard
 run_pipeline.py            runs the SQL steps and exports dashboard/data/*.json
 checks.py                  sanity checks on row counts and results
+tests/test_pipeline.py     pytest data-quality tests for every step
 dashboard/                 the live page (HTML + exported JSON)
 ```
 
@@ -64,6 +65,7 @@ pip install -r requirements.txt
 python generator/generate.py      # creates data/*.csv
 python run_pipeline.py            # builds the tables, exports dashboard/data/*.json
 python checks.py                  # verifies the results
+pytest                            # data-quality tests (no duplicates, scans in time order, one row per parcel, dashboard JSON up to date)
 cd dashboard && python -m http.server 8000   # open http://localhost:8000
 ```
 

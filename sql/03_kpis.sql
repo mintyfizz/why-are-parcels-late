@@ -29,7 +29,7 @@ SELECT route,
 FROM parcel_facts
 WHERE service = 'EXPRESS'
 GROUP BY route
-ORDER BY pct_late DESC
+ORDER BY pct_late DESC, route  -- tie-break so the top 10 is the same on every run
 LIMIT 10;
 
 -- Chart 3: where parcels wait longest
@@ -40,7 +40,7 @@ SELECT hub,
        ROUND(QUANTILE_CONT(dwell_hours, 0.95), 1)         AS p95_dwell_hours
 FROM hub_visits
 GROUP BY hub
-ORDER BY p95_dwell_hours DESC;
+ORDER BY p95_dwell_hours DESC, hub;  -- AMS and BRU tie on p95
 
 -- Chart 4: why late parcels were late
 CREATE OR REPLACE TABLE kpi_delay_causes AS
