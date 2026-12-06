@@ -1,5 +1,7 @@
 # Why are parcels late?
 
+[![Tests](https://github.com/mintyfizz/why-are-parcels-late/actions/workflows/tests.yml/badge.svg)](https://github.com/mintyfizz/why-are-parcels-late/actions/workflows/tests.yml)
+
 Where delays happen in an express delivery network, and what causes them.
 
 > **1 in 3 late parcels was stuck in UK customs, and parcels picked up on a Monday are 2.3× as likely to arrive late.**
@@ -70,6 +72,8 @@ cd dashboard && python -m http.server 8000   # open http://localhost:8000
 ```
 
 The generator uses a fixed seed, so you get exactly the same numbers.
+
+The same `pytest` suite runs on GitHub Actions for every push and pull request (`.github/workflows/tests.yml`), so a change that breaks a cleaning rule or leaves the dashboard JSON out of date fails the build.
 
 ## Dark mode
 
